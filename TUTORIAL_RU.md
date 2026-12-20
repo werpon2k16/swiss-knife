@@ -84,3 +84,5 @@ git push origin polish
 ```
 
 После мержа в `main` workflow `Beta Build` перезапустится и уберёт смерженные PR-ы из беты.
+
+<!-- beta smoke test -->
