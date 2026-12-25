@@ -456,6 +456,7 @@
 			buildSettings = {
 				ARCHS = "$(ARCHS_STANDARD)";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = "";
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -497,7 +498,7 @@
 					Knife/Vendor/Choma,
 				);
 				INFOPLIST_FILE = "Swiss Knife/App/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Swiss Knife";
+				INFOPLIST_KEY_CFBundleDisplayName = "Bloodreina";
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
 				INFOPLIST_KEY_NSAppleMusicUsageDescription = "Required for system customization and sandbox extension check.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Приложению требуется доступ к локальной сети для работы туннелей дев-режима и протоколов сопряжения.";
@@ -522,7 +523,7 @@
 					"-lsqlite3",
 					"-lgrabkernel2_dopamine",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.swissknife;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bloodreina.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -545,6 +546,7 @@
 			buildSettings = {
 				ARCHS = "$(ARCHS_STANDARD)";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = "";
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -586,7 +588,7 @@
 					Knife/Vendor/Choma,
 				);
 				INFOPLIST_FILE = "Swiss Knife/App/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Swiss Knife";
+				INFOPLIST_KEY_CFBundleDisplayName = "Bloodreina";
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
 				INFOPLIST_KEY_NSAppleMusicUsageDescription = "Required for system customization and sandbox extension check.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Приложению требуется доступ к локальной сети для работы туннелей дев-режима и протоколов сопряжения.";
@@ -611,7 +613,7 @@
 					"-lsqlite3",
 					"-lgrabkernel2_dopamine",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.swissknife;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bloodreina.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
