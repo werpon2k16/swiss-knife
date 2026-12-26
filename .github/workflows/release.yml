@@ -12,7 +12,7 @@ permissions:
 jobs:
   release:
     name: Build and publish release
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     timeout-minutes: 45
 
     steps:
@@ -21,6 +21,10 @@ jobs:
 
       - name: Show Xcode version
         run: xcodebuild -version
+
+      - name: Restore Bloodreina app icon
+        run: |
+          base64 -D -i assets/bloodreina-icon.png.b64 -o "Swiss Knife/Resources/Assets.xcassets/AppIcon.appiconset/bloodreina.png"
 
       - name: Build IPA
         run: |
@@ -31,11 +35,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="${GITHUB_REF_NAME}"
+          TAG="${GITHUB_REF_NAME}"; case "$TAG" in v*) ;; *) TAG="v1.0.0" ;; esac
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" SwissKnife.ipa --clobber
+            gh release upload "$TAG" Bloodreina.ipa --clobber
           else
-            gh release create "$TAG" SwissKnife.ipa \
-              --title "Swiss Knife $TAG" \
+            gh release create "$TAG" Bloodreina.ipa \
+              --title "Bloodreina $TAG" \
               --generate-notes
           fi
