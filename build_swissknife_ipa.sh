@@ -8,7 +8,7 @@ ARCHIVE_PATH="$PROJECT_DIR/build/SwissKnife.xcarchive"
 ENTITLEMENTS="$PROJECT_DIR/build/swissknife_entitlements.plist"
 STAGE_DIR="/private/tmp/swissknife_ipa_stage"
 
-rm -rf Payload build DerivedData SwissKnife.ipa "$STAGE_DIR"
+rm -rf Payload build DerivedData Bloodreina.ipa SwissKnife.ipa "$STAGE_DIR"
 mkdir -p build "$STAGE_DIR/Payload"
 
 cat << 'EOF' > "$ENTITLEMENTS"
@@ -40,7 +40,7 @@ cat << 'EOF' > "$ENTITLEMENTS"
 	<true/>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.com.swissknife</string>
+		<string>group.com.bloodreina.app</string>
 	</array>
 	<key>com.apple.developer.kernel.extended-virtual-addressing</key>
 	<true/>
@@ -103,7 +103,7 @@ codesign -f -s - --entitlements "$ENTITLEMENTS" "$APP_PATH/Frameworks/libgrabker
 codesign -f -s - --entitlements "$ENTITLEMENTS" "$APP_PATH/Frameworks/libxpf.dylib"
 codesign -f -s - --entitlements "$ENTITLEMENTS" "$APP_PATH"
 
-(cd "$STAGE_DIR" && zip -qry SwissKnife.ipa Payload)
-cp "$STAGE_DIR/SwissKnife.ipa" "$PROJECT_DIR/SwissKnife.ipa"
+(cd "$STAGE_DIR" && zip -qry Bloodreina.ipa Payload)
+cp "$STAGE_DIR/Bloodreina.ipa" "$PROJECT_DIR/Bloodreina.ipa"
 
-ls -lh "$PROJECT_DIR/SwissKnife.ipa"
+ls -lh "$PROJECT_DIR/Bloodreina.ipa"

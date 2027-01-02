@@ -24,6 +24,10 @@ jobs:
       - name: Show Xcode version
         run: xcodebuild -version
 
+      - name: Restore Bloodreina app icon
+        run: |
+          base64 -D -i assets/bloodreina-icon.png.b64 -o "Swiss Knife/Resources/Assets.xcassets/AppIcon.appiconset/bloodreina.png"
+
       - name: Build IPA
         run: |
           chmod +x build_swissknife_ipa.sh
@@ -32,7 +36,7 @@ jobs:
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v7
         with:
-          name: SwissKnife-unsigned-ipa
-          path: SwissKnife.ipa
+          name: Bloodreina-unsigned-ipa
+          path: Bloodreina.ipa
           if-no-files-found: error
           retention-days: 14

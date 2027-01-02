@@ -8,9 +8,10 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>com.swissknife</string>
+			<string>com.bloodreina.app</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
+				<string>bloodreina</string>
 				<string>swissknife</string>
 			</array>
 		</dict>
@@ -39,7 +40,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Swiss Knife Preset</string>
+			<string>Bloodreina Preset</string>
 			<key>LSHandlerRank</key>
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
@@ -209,7 +210,7 @@
 				<string>com.pkware.zip-archive</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>Swiss Knife Preset</string>
+			<string>Bloodreina Preset</string>
 			<key>UTTypeIconFiles</key>
 			<array/>
 			<key>UTTypeIdentifier</key>

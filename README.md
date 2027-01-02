@@ -1,129 +1,53 @@
-<div align="center">
-  <img src="knifekwhite.png" alt="Swiss Knife icon" width="180">
-  <br>
-  <h1>Swiss Knife</h1>
-  <p>The ultimate multi-exploit iOS customization and tweaking toolbox.</p>
-  <p><b>Supported iOS Versions: iOS 15.0 – 27.3</b></p>
-  <p>Fully localized across 84 languages and locales with seamless runtime support.</p>
-</div>
+# Bloodreina
 
 <p align="center">
-  <a href="https://github.com/werpon2k16/swiss-knife/stargazers">
-    <img src="https://img.shields.io/github/stars/werpon2k16/swiss-knife?style=social" alt="GitHub stars">
-  </a>
-  <a href="https://github.com/werpon2k16/swiss-knife/issues">
-    <img src="https://img.shields.io/github/issues/werpon2k16/swiss-knife" alt="GitHub issues">
-  </a>
-  <a href="https://github.com/werpon2k16/swiss-knife/releases">
-    <img src="https://img.shields.io/github/v/release/werpon2k16/swiss-knife" alt="Release">
-  </a>
+  <img src="assets/logo.svg" width="160" alt="Bloodreina logo">
 </p>
 
 <p align="center">
-  <a href="#overview">overview</a> •
-  <a href="#supported-engines--ios-versions">exploits</a> •
-  <a href="#detailed-architecture--how-it-works">architecture</a> •
-  <a href="#authors--credits">credits</a> •
-  <a href="#license">license</a>
+  <a href="https://github.com/esngga/Bloodreina/actions/workflows/build.yml"><img src="https://github.com/esngga/Bloodreina/actions/workflows/build.yml/badge.svg" alt="Build IPA"></a>
+  <img src="https://img.shields.io/badge/iOS-16%20--%2027.3-red" alt="iOS 16 - 27.3">
+  <img src="https://img.shields.io/badge/license-AGPL--3.0-darkred" alt="AGPL-3.0">
 </p>
 
----
+**Bloodreina** is an iOS customization toolbox for **iOS 16-27.3** — wallpapers, fonts, icon themes, passcode themes and more, without a full persistent jailbreak.
 
-## Overview
-Swiss Knife is a feature-rich, modular iOS customization toolbox designed to empower users with advanced system tweaking capabilities without requiring a full persistent jailbreak. By integrating a wide array of historical and modern kernel exploits, sandbox escapes, and container/backup injection primitives, Swiss Knife provides a unified interface for system font overwrites, icon theme customization, passcode button styling, wallpaper package deployment (`.tendies`), and full-disk diagnostics.
+> Back up your iPhone (iCloud) before applying tweaks. Apply one tweak at a time. Resolution/Gestalt-style changes can break your display — know how to recover before touching them.
 
----
+## Features
 
-## Supported Engines & iOS Versions
-All exploit engines and features in Swiss Knife are unified under a dynamic capability resolver supporting **iOS 15.0 – 27.3**:
+- **Animated wallpapers** — import and apply `.tendies` PosterBoard wallpaper packages, then pick them in Lock Screen → Collections
+- **Fonts** — system font overwrites
+- **Icon themes** — custom home-screen icon packs
+- **Passcode themes** — styled passcode buttons (`.passthm` packages)
+- **Wallet cards, lock-screen footnote, device status** and other customization tools
+- **Presets** — save, share and import tweak setups (`.swissprofile`, QR codes, `bloodreina://` links; legacy `swissknife://` links still work)
+- Multi-engine support across iOS versions, selected automatically
 
-| Exploit / Engine | Supported iOS Versions | Description |
-| - | - | - |
-| **hotd0g** | iOS 15.0 – 27.3 | AppleEvent / Shortcuts daemon based file writer. |
-| **WorseQuery** | iOS 26.0 – 27.3 | Inode and file descriptor container resolution. |
-| **Escape** | iOS 26.0 – 27.2 | Sandbox escape and container access primitive. |
-| **Airlift** | iOS 18.0 – 27.0.1 | Network tunneling and high-speed file transfer engine. |
-| **BookRestore** | iOS 17.4 – 18.7.4 / 26.0 – 26.2 | Database and book container injection. |
-| **PosterRestore** | iOS 16.0 – 26.1 | PosterBoard wallpaper database injector. |
-| **DarkSword** | iOS 17.0 – 18.7.1 / 26.0 – 26.0.1 | Kernel vulnerability and sandbox utility. |
-| **SparseRestore** | iOS 17.0 – 18.1 | Mobilebackup2 sparse backup file injection. |
-| **KFD** | iOS 16.1.2 – 16.6 | Kernel memory read/write primitive. |
-| **MacDirtyCow** | iOS 15.0 – 16.1.2 | File overwrite via kernel race condition. |
+## Install
 
----
+1. Download the unsigned `Bloodreina.ipa` from the latest [Build IPA workflow run](https://github.com/esngga/Bloodreina/actions/workflows/build.yml) (artifact: `Bloodreina-unsigned-ipa`) or from [Releases](https://github.com/esngga/Bloodreina/releases) when available.
+2. Sign and install it with your preferred sideloading tool. A free Apple ID certificate or LiveContainer is recommended; paid developer certificates may not work with every engine.
+3. Open Bloodreina, pick a feature, apply one tweak at a time, and respring/reboot if the app asks.
 
-## Detailed Architecture & How It Works
+## Build
 
-Swiss Knife is structured into several robust architectural layers:
+GitHub Actions builds the unsigned IPA automatically on every push to `main`
+(`.github/workflows/build.yml`, macOS runner). To build locally on a Mac:
 
-### 1. Frontend & Localization Engine (`Core/Localization/`, `App/`)
-- **SwiftUI & UIKit Integration**: Clean, fluid native UI with custom responsive card layouts, haptics, and live previews.
-- **Universal 84-Locale Runtime Localization**: Uses custom bundle swizzling and `L(...)` key resolution across all 84 `.lproj` directories, ensuring zero raw strings or `(Empty string)` artifacts appear in any language. Language changes update the UI instantly without app restarts.
+```sh
+./build_swissknife_ipa.sh
+# produces Bloodreina.ipa
+```
 
-### 2. Passcode Editor & Theme Engine (`Features/Passcode/`)
-- **Interactive Button Studio**: Fully renders individual passcode buttons (`1`-`9`, `0`, delete, cancel) with custom zoom, rotation, stretching (`stretchX`/`stretchY`), and offset controls (`verticalBlockSpacing`, `horizontalBlockSpacing`).
-- **Custom Resolution & Preview Badge**: Supports live saved/persistent custom resolutions (with manual width/height inputs and offset steppers) and displays a localized badge (`"Custom"` / `«Кастом»`).
-- **TelephonyUI Integration**: Automatically scans and extracts button assets from system TelephonyUI directories (`/System/Library/PrivateFrameworks/TelephonyUI.framework`), assembling custom `.passthm` archives or deploying directly.
+## Credits
 
-### 3. Wallpaper & Media Engine (`Features/Wallpapers/`)
-- **`.tendies` Package Installer**: Unpacks and deploys layered wallpaper packages, handling PosterBoard app hashes, collection resets, and depth layers.
-- **Multi-Engine Fallback**: Automatically cascades through WorseQuery, Escape, and Jailbreak/Root engines to guarantee successful wallpaper application across supported iOS versions.
-
-### 4. Exploit & Bridge Subsystems (`Exploits/`)
-- **Low-Level C, ObjC & Rust FFI**: Interfaces directly with system daemons and sandbox boundaries using pre-compiled binaries and bridge wrappers (`AirliftFFI`, `libkfd`, `hotd0g`, `WorseQuery`, `Escape`, `SparseRestore`, `BookRestore`).
-
----
-
-## Authors & Credits
-
-### Project Author & Maintainer
-- [werpon2k16](https://github.com/werpon2k16) (Werpon) — creator and maintainer of Swiss Knife; Telegram channel [@iosfreedom](https://t.me/iosfreedom).
-
-### Base Project
-- [rooootdev](https://github.com/rooootdev) and the [LARA](https://github.com/rooootdev/lara) contributors — the upstream base from which Swiss Knife was derived and extended.
-
-### Exploits & Low-Level Research
-- [opa334](https://github.com/opa334) (Lars Fröder) — kernel exploit PoC, ChOma and XPF patching frameworks, Fugu15/Dopamine primitives.
-- [Ian Beer](https://github.com/ianbeer) / Google Project Zero — original MacDirtyCow (CVE-2022-46689) `vm_unaligned_copy_switch_race` PoC.
-- [felix-pb](https://github.com/felix-pb) (Félix Poulin-Bélanger) — original `libkfd` kernel read/write implementation (Copyright © 2023).
-- [forcequitOS](https://github.com/forcequitOS) (Taj / forcequit) — `worse_query` and `pathleak` sandbox escape for iOS 26–27 (Copyright © 2026, GPL-3.0).
-- [lostfnm](https://github.com/lostfnm) (Simon Münch) — `hotd0g` exploit and low-level shim (Copyright © 2026, GPL-3.0-or-later).
-- [leminlimez](https://github.com/leminlimez) — Pocket-Poster / PosterRestore, Nugget-Mobile backup layout, Cowabunga / Cardinal (MacDirtyCowSwift), Cowabunga-explore-repo icon themes (GPL-3.0 / AGPL-3.0).
-- [JJTech0130](https://github.com/JJTech0130) (James Gill) — SparseRestore original restore transport (Copyright © 2024, MIT).
-- [khanhduytran0](https://github.com/khanhduytran0) (Duy Tran) — SparseBox, SparseRestore modifications and path-traversal analysis (AGPL-3.0).
-- [jkcoxson](https://github.com/jkcoxson) (Jackson Coxson) — idevice mobilebackup2 FFI signatures, pairing-file protocol and provider layout (Copyright © 2026, MIT).
-- [alfiecg24](https://github.com/alfiecg24) (Alfie CG) — `libgrabkernel2` kernelcache extraction utilities.
-- [jailbreakdotparty](https://github.com/jailbreakdotparty) — Erosion sandbox-escape integration and the PartyUI SwiftUI component library.
-- htrowii — `grant_full_disk_access` and `funVnodeOverwrite2` primitives (`thanks_opa334dev_htrowii.h`).
-- AppInstaller iOS — help with kernel offsets (credited by LARA).
-- [0xJohnny](https://github.com/0xJohnny) — OTA Update Disabler implementation (credited by LARA).
-- [roothide](https://github.com/roothide) — RootHideManagerApp architecture and process management utilities.
-- Airlift contributors — Rust FFI integration and the AirLift transport engine (`AirliftFFI`).
-
-### Libraries & Open Source
-- [weichsel](https://github.com/weichsel) (Thomas Zoechling) — ZIPFoundation Swift ZIP archive library (MIT).
-- [nikstar](https://github.com/nikstar) (Nikita Starshinov) — VariableBlur (MIT).
-- [jtrivedi](https://github.com/jtrivedi) (Janum Trivedi) — VariableBlurView.
-- [apple-oss-distributions/xnu](https://github.com/apple-oss-distributions/xnu) — XNU kernel headers and reference definitions.
-- [blacktop](https://github.com/blacktop) — `ipsw` tool recommended for extracting the kernelcache.
-
-### Catalogues, Content & Community Sources
-- [SerStars](https://github.com/SerStars) — Nugget-Wallpapers wallpaper catalogue.
-- [CAPlayground](https://github.com/CAPlayground) — community animated wallpaper catalogue.
-- [neonmodder123](https://github.com/neonmodder123) — `theme-repo` passcode themes catalogue.
-- [leminlimez](https://github.com/leminlimez) — Cowabunga-explore-repo icon themes catalogue.
-
-### Resolution Feature References & Credits
-- [Jond-ie/ResSet27](https://github.com/Jond-ie/ResSet27) — reference implementation and inspiration for the screen resolution override, persistence and restore logic.
-- [sourcelocation/ResSet16](https://github.com/sourcelocation/ResSet16) — original custom resolution plist write and daemon restart approach used as the basis for the jailbreak/Root resolution flow.
-
-### Special Thanks
-- [mapix3](https://github.com/mapix3) — huge thanks for helping implement the depth effect for wallpapers on iOS 27.
-- The iOS Jailbreaking & Customization Community — countless testers, translators and security researchers who contributed bug reports, localizations and validation.
-
----
+Bloodreina is a rebranded fork of [Swiss Knife](https://github.com/werpon2k16/swiss-knife)
+by werpon2k16 and contributors, used under the GNU Affero General Public License v3.0.
+Full upstream credits are kept in the app under **Settings → About**, in
+[`NOTICE.md`](NOTICE.md), and in `Swiss Knife/Resources/THIRD_PARTY_NOTICES.txt`.
+Exploit and feature credits belong to their original authors as listed there.
 
 ## License
-Swiss Knife is released under the **GNU Affero General Public License v3.0** — see [`LICENSE`](LICENSE).
 
-Third-party components retain their respective licenses (MIT, GPL-3.0, AGPL-3.0). Full attribution and license details are available in [`NOTICE.md`](NOTICE.md) and [`Swiss Knife/Resources/THIRD_PARTY_NOTICES.txt`](Swiss%20Knife/Resources/THIRD_PARTY_NOTICES.txt).
+[AGPL-3.0](LICENSE). If you distribute a modified version, you must provide its source under the same license.
